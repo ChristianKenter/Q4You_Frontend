@@ -1,0 +1,60 @@
+.layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--background);
+}
+.main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 38px 44px 40px;
+}
+@media (max-width: 899px) { .main { padding: 24px; } }
+@media (max-width: 600px) { .main { padding: 0 16px 18px; } }
+
+.layout:has([data-player-page]) {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.layout:has([data-player-page]) > header {
+  flex-shrink: 0;
+}
+
+.layout:has([data-player-page]) > header > div {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.main:has([data-player-page]) {
+  display: flex;
+  min-height: 0;
+  padding: 8px 18px 10px;
+}
+
+.layout:has([data-full-player]) {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.layout:has([data-full-player]) > header {
+  display: none;
+}
+
+.main:has([data-full-player]) {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  padding: 8px;
+}
+
+.layout > header { flex-shrink: 0; }

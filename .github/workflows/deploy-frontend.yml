@@ -1,0 +1,59 @@
+
+name: Deploy Q4You Frontend
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Configure SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Add Droplet to known hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Prepare deployment directory
+        run: |
+          ssh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "mkdir -p /home/jetty/deployment/site/q4you"
+
+      - name: Deploy frontend assets
+        run: |
+          rsync -avz --exclude='index.html' \
+            -e "ssh" \
+            dist/ \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/jetty/deployment/site/q4you/
+
+      - name: Deploy index.html
+        run: |
+          rsync -avz \
+            -e "ssh" \
+            dist/index.html \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/jetty/deployment/site/q4you/index.html

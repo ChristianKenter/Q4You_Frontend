@@ -1,0 +1,10 @@
+[
+  { "id": 1, "name": "General knowledge" },
+  { "id": 2, "name": "Geography" },
+  { "id": 3, "name": "History" },
+  { "id": 4, "name": "Science" },
+  { "id": 5, "name": "Sports" },
+  { "id": 6, "name": "Movies" },
+  { "id": 7, "name": "Music" },
+  { "id": 8, "name": "Technology" }
+]

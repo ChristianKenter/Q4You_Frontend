@@ -1,0 +1,91 @@
+.card { min-width: 0;
+  text-decoration: none;
+  display: block;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 9px;
+  transition: border-color .2s, transform .2s; }
+.thumbnail { position: relative;
+  z-index: 0;
+  overflow: hidden;
+  background: #242135;
+  aspect-ratio: 9 / 16;
+  border-radius: 11px;
+  display: grid;
+  align-items: center;
+  justify-items: center; }
+.thumbnail::before, .thumbnail::after { content: "";
+  position: absolute;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  width: 85%;
+  z-index: -1; }
+.thumbnail::before { background: #7448ca85;
+  left: -20%;
+  top: -35%; }
+.thumbnail::after { background: #d32b7075;
+  right: -27%;
+  bottom: -40%; }
+.thumbnail span { width: 45px;
+  height: 45px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 14px #0003; }
+.thumbnail span::after { content: "";
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid #14131d;
+  margin-left: 3px; }
+.card:hover { transform: translateY(-3px);
+  border-color: var(--accent); }
+.info { padding: 12px 5px 5px; }
+.card h3 { font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; }
+.card p { font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 4px; }
+@media(max-width: 600px) {
+  .card { padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 10px; }
+  .thumbnail { border-radius: 9px; }
+  .thumbnail span { width: 32px;
+  height: 32px; }
+  .thumbnail span::after { border-top-width: 6px;
+  border-bottom-width: 6px;
+  border-left-width: 9px; }
+  .info { padding: 8px 2px 0; }
+  .card h3 { font-size: 12px; }
+  .card p { font-size: 10px; }
+}
+
+.thumbnail video {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.thumbnail span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+}

@@ -1,0 +1,107 @@
+.watch {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.left, .right { display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto; }
+.right { flex-wrap: wrap;
+  justify-content: flex-end; }
+
+.screen {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.frame {
+  position: relative;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 9 / 16;
+  max-width: 100%;
+  max-height: 100%;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.frame video { position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block; }
+.frame:fullscreen { width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0; }
+
+.controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 18px 8px 8px;
+  background: linear-gradient(transparent, #000c);
+}
+
+.controls > button {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  background: none;
+  border: 0;
+  color: white;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 3px;
+  flex-shrink: 0;
+}
+
+.controls svg { display: block;
+  width: 20px;
+  height: 20px; }
+.controls input { flex: 1;
+  min-width: 0;
+  accent-color: #ff3584;
+  padding: 0; }
+
+@media (max-width: 1000px), (max-aspect-ratio: 1/1) {
+  .bar { position: static;
+  pointer-events: auto;
+  flex-shrink: 0;
+  flex-wrap: wrap; }
+  .bar button, .bar a { font-size: 13px;
+  min-height: 36px;
+  padding: 7px 10px; }
+}

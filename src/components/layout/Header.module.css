@@ -1,0 +1,105 @@
+.header { position: relative;
+  z-index: 3;
+  background: var(--background);
+  border-bottom: 1px solid var(--border); }
+.inner { max-width: 1320px;
+  margin: auto;
+  padding: 22px 44px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px; }
+.logo {
+  text-decoration: none;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--text);
+  width: fit-content;
+}
+
+.nav { display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 40px; }
+.link, .active { text-decoration: none;
+  font-weight: 700;
+  position: relative;
+  padding: 8px 26px;
+  border-radius: 30px;
+  transition: background .18s, color .18s; }
+.link { color: var(--muted); }
+.link:hover { color: var(--text); }
+.active { color: var(--text);
+  background: var(--raised); }
+.active::after { content: "";
+  height: 3px;
+  width: 24px;
+  position: absolute;
+  left: 50%;
+  margin-left: -12px;
+  bottom: -3px;
+  border-radius: 2px;
+  background: var(--accent); }
+.login { text-decoration: none;
+  color: var(--accent);
+  font-weight: 700; }
+.account { position: relative;
+  justify-self: end;
+  grid-column: 3; }
+.avatar { display: grid;
+  align-items: center;
+  justify-items: center;
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800; }
+.menu { position: absolute;
+  right: 0;
+  top: 54px;
+  width: 190px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 8px 22px #0005; }
+.menu p { font-size: 13px;
+  padding: 8px;
+  color: var(--muted);
+  overflow-wrap: anywhere; }
+.menu button { background: none;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+  padding: 10px;
+  border-radius: 7px; }
+.menu button:hover { background: var(--raised); }
+@media(max-width: 899px) { .inner { padding: 18px 24px; } }
+@media(max-width: 600px) {
+  .logo { font-size: 22px; }
+  .header { border-bottom: 0; }
+  .inner { padding: 15px 19px;
+  gap: 12px; }
+  .nav { gap: 22px;
+  background: none;
+  border: 0;
+  padding: 0; }
+  .link, .active { padding: 7px 0;
+  border-radius: 0;
+  background: none; }
+  .active::after { width: 28px;
+  left: 50%;
+  margin-left: -14px;
+  height: 2px;
+  bottom: -1px; }
+  
+  
+  .avatar { width: 40px;
+  height: 40px; }
+}
